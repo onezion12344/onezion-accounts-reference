@@ -105,8 +105,8 @@ sequenceDiagram
    rate-limit buckets in PostgreSQL 16.
 3. Argon2id, WebAuthn and TOTP are handled by focused libraries; secrets,
    tokens, codes and IP addresses are hashed or encrypted before storage.
-4. Every mutation checks same-origin, applies a PostgreSQL rate limit and
-   writes a privacy-preserving audit event.
+4. Mutations are same-origin checked and audited; auth endpoints are
+   rate-limited in PostgreSQL.
 5. Unit tests cover the security primitives; Playwright exercises signup, OTP,
    password login, TOTP, recovery codes, session revoke, admin actions and
    account deletion against a real database.
