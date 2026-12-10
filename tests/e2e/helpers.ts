@@ -8,12 +8,18 @@ export function uniqueEmail(prefix: string): string {
 export const TEST_PASSWORD = "correct-horse-battery-staple";
 
 export async function latestCode(page: Page, email: string): Promise<string> {
-  await page.goto(`/dev/mailbox?to=${encodeURIComponent(email)}`);
-  const code = page.getByTestId("dev-mail-code").first();
-  await expect(code).toBeVisible();
-  const value = (await code.textContent())?.trim() ?? "";
-  expect(value).toMatch(/^\d{6}$/);
-  return value;
+  // Open the outbox in a separate tab so the verification form keeps its state.
+  const mailbox = await page.context().newPage();
+  try {
+    await mailbox.goto(`/dev/mailbox?to=${encodeURIComponent(email)}`);
+    const code = mailbox.getByTestId("dev-mail-code").first();
+    await expect(code).toBeVisible();
+    const value = (await code.textContent())?.trim() ?? "";
+    expect(value).toMatch(/^\d{6}$/);
+    return value;
+  } finally {
+    await mailbox.close();
+  }
 }
 
 export async function signup(
@@ -25,9 +31,7 @@ export async function signup(
     await page.getByLabel("Name (optional)").fill(options.name);
   }
   await page.getByLabel("Email", { exact: true }).fill(options.email);
-  await page
-    .getByLabel("Password", { exact: true })
-    .fill(TEST_PASSWORD);
+  await page.getByLabel("Password").fill(TEST_PASSWORD);
   await page.getByRole("button", { name: "Create account" }).click();
 
   await expect(page).toHaveURL(/\/verify\?/);
@@ -44,7 +48,7 @@ export async function loginWithPassword(
 ): Promise<void> {
   await page.goto("/login");
   await page.getByLabel("Email", { exact: true }).fill(email);
-  await page.getByLabel("Password", { exact: true }).fill(password);
+  await page.getByLabel("Password").fill(password);
   await page
     .getByRole("button", { name: "Sign in", exact: true })
     .click();
