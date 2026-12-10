@@ -28,6 +28,7 @@ export function UserSuspendButton({
       setError(
         caught instanceof Error ? caught.message : "Action failed.",
       );
+    } finally {
       setBusy(false);
     }
   }
@@ -66,6 +67,7 @@ export function SessionRevokeButton({ sessionId }: { sessionId: string }) {
       router.refresh();
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "Action failed.");
+    } finally {
       setBusy(false);
     }
   }

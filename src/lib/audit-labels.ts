@@ -1,4 +1,5 @@
 export const AUDIT_LABELS: Record<string, string> = {
+  signup_started: "Signup started",
   signup: "Account created",
   login_success: "Signed in",
   login_failed: "Failed sign-in",

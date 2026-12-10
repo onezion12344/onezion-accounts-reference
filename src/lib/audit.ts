@@ -5,6 +5,7 @@ import { clientIpFromHeaders, hashIp, auditSubjectHash } from "./privacy";
 import { describeUserAgent } from "./user-agent";
 
 export const AUDIT_EVENTS = [
+  "signup_started",
   "signup",
   "login_success",
   "login_failed",

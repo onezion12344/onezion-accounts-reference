@@ -23,7 +23,7 @@ export default async function DevMailboxPage({ searchParams }: PageProps) {
   });
 
   return (
-    <main className="shell narrow">
+    <main className="shell narrow" id="main">
       <div className="page-head">
         <div>
           <p className="eyebrow">Development only</p>

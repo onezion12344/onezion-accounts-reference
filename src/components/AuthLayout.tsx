@@ -58,7 +58,7 @@ export function AuthLayout({
         </p>
       </aside>
 
-      <div className="auth-main">
+      <main className="auth-main" id="main">
         <div className="auth-card">
           <div className="auth-mobile-brand">
             <Brand href="/" />
@@ -67,7 +67,7 @@ export function AuthLayout({
           <p className="sub">{subtitle}</p>
           {children}
         </div>
-      </div>
+      </main>
     </div>
   );
 }

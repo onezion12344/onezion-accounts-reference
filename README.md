@@ -205,7 +205,8 @@ do not need.
 - **Rate limiting** — per-IP and per-identity fixed windows stored in Postgres,
   so the limit holds across app instances. `X-Forwarded-For` is trusted; put a
   proxy you control in front of the app.
-- **Headers** — CSP (no third-party origins), `frame-ancestors 'none'`,
+- **Headers** — CSP (no third-party origins; inline scripts/styles are allowed
+  because Next.js injects hydration and styling), `frame-ancestors 'none'`,
   `X-Content-Type-Options`, strict referrer policy, HSTS and a restrictive
   permissions policy. No `X-Powered-By`.
 - **OAuth** — GitHub state is random, signed and bound to a short-lived cookie;

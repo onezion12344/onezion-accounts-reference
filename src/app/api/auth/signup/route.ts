@@ -81,7 +81,7 @@ export async function POST(request: NextRequest) {
     }
 
     await recordAudit({
-      event: "signup",
+      event: "signup_started",
       userId: existing?.id ?? null,
       request,
       metadata: { stage: "otp_sent" },
