@@ -31,7 +31,7 @@
     "@simplewebauthn/browser": "13.3.0",
     "@simplewebauthn/server": "13.3.3",
     "next": "15.5.29",
-    "otplib": "12.0.1",
+    "otplib": "13.6.0",
     "prisma": "6.19.3",
     "qrcode": "1.5.4",
     "react": "19.1.10",
