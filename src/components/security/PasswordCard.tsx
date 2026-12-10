@@ -53,7 +53,7 @@ export function PasswordCard({ hasPassword }: { hasPassword: boolean }) {
     <section className="card">
       <div className="card-head">
         <div>
-          <h2>password</h2>
+          <h2>Password</h2>
           <p>
             {hasPassword
               ? "Change the password used for sign-in. Other sessions are revoked."

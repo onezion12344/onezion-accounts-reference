@@ -69,7 +69,7 @@ export function SignupForm() {
         </label>
 
         <label className="field">
-          <span>password</span>
+          <span>Password</span>
           <input
             className="input"
             type="password"

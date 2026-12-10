@@ -230,11 +230,14 @@ export default async function AdminPage() {
                   <td className="nowrap">{formatDateTime(event.createdAt)}</td>
                   <td className="strong">{auditLabel(event.event)}</td>
                   <td>
-                    {event.user?.email ?? (
-                      <span className="muted">
-                        deleted · {event.subjectHash?.slice(0, 10) ?? "unknown"}
-                      </span>
-                    )}
+                    {event.user?.email ??
+                      (event.subjectHash ? (
+                        <span className="muted">
+                          deleted · {event.subjectHash.slice(0, 10)}
+                        </span>
+                      ) : (
+                        <span className="muted">anonymous</span>
+                      ))}
                   </td>
                   <td>{event.device ?? "—"}</td>
                   <td className="muted small">

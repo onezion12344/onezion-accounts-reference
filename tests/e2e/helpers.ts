@@ -54,6 +54,20 @@ export async function loginWithPassword(
     .click();
 }
 
+export async function loginOrSignup(
+  page: Page,
+  options: { email: string; name?: string },
+): Promise<void> {
+  await loginWithPassword(page, options.email);
+  try {
+    await expect(page).toHaveURL(/\/dashboard/, { timeout: 4_000 });
+    return;
+  } catch {
+    // Fresh database: the account does not exist yet, so create it.
+  }
+  await signup(page, options);
+}
+
 export async function signOut(page: Page): Promise<void> {
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/$/);

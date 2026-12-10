@@ -129,7 +129,7 @@ export function LoginForm({
         </label>
 
         <label className="field">
-          <span>password</span>
+          <span>Password</span>
           <input
             className="input"
             type="password"

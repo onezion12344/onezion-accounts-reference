@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { signup, uniqueEmail } from "./helpers";
+import { loginOrSignup, signup, uniqueEmail } from "./helpers";
 
 /**
  * Captures the screenshots used by the README. Runs first (file order) and
@@ -47,7 +47,7 @@ test.describe("documentation screenshots @screenshots", () => {
     const adminContext = await page.context().browser()?.newContext();
     if (!adminContext) throw new Error("Could not create admin context");
     const adminPage = await adminContext.newPage();
-    await signup(adminPage, {
+    await loginOrSignup(adminPage, {
       email: "admin@example.com",
       name: "Demo Admin",
     });

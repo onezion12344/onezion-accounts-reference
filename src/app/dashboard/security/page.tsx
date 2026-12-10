@@ -47,7 +47,7 @@ export default async function SecurityPage() {
       </div>
 
       <div className="section-title">
-        <h2>Passkeys</h2>
+        <h2>Sign-in methods</h2>
       </div>
       <PasskeyCard
         passkeys={passkeys.map((passkey) => ({

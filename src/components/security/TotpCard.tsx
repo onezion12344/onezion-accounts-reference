@@ -142,30 +142,7 @@ export function TotpCard({ enabled }: { enabled: boolean }) {
       ) : null}
       {notice ? <p className="form-success">{notice}</p> : null}
 
-      {enabled ? (
-        <form className="form" onSubmit={disable}>
-          <p className="form-note">
-            Disabling removes the secret and all unused recovery codes. You can
-            set it up again at any time.
-          </p>
-          <label className="field">
-            <span>Authenticator or recovery code</span>
-            <input
-              className="input"
-              type="text"
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              placeholder="000000"
-              value={disableCode}
-              onChange={(event) => setDisableCode(event.target.value)}
-              required
-            />
-          </label>
-          <button className="btn btn-danger" type="submit" disabled={busy}>
-            {busy ? "Disabling…" : "Disable two-factor"}
-          </button>
-        </form>
-      ) : recoveryCodes ? (
+      {recoveryCodes ? (
         <div>
           <p className="notice ok">
             Two-factor is on. Store these recovery codes somewhere safe — they
@@ -190,6 +167,29 @@ export function TotpCard({ enabled }: { enabled: boolean }) {
             </button>
           </div>
         </div>
+      ) : enabled ? (
+        <form className="form" onSubmit={disable}>
+          <p className="form-note">
+            Disabling removes the secret and all unused recovery codes. You can
+            set it up again at any time.
+          </p>
+          <label className="field">
+            <span>Authenticator or recovery code</span>
+            <input
+              className="input"
+              type="text"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              placeholder="000000"
+              value={disableCode}
+              onChange={(event) => setDisableCode(event.target.value)}
+              required
+            />
+          </label>
+          <button className="btn btn-danger" type="submit" disabled={busy}>
+            {busy ? "Disabling…" : "Disable two-factor"}
+          </button>
+        </form>
       ) : setup ? (
         <form className="form" onSubmit={enable}>
           <p className="form-note">

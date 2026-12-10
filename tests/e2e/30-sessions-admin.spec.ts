@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import {
+  loginOrSignup,
   loginWithPassword,
   signup,
   uniqueEmail,
@@ -36,7 +37,7 @@ test.describe("sessions and admin @admin", () => {
     const adminEmail = "admin2@example.com";
     const admin = await browser.newContext();
     const adminPage = await admin.newPage();
-    await signup(adminPage, { email: adminEmail, name: "Admin Two" });
+    await loginOrSignup(adminPage, { email: adminEmail, name: "Admin Two" });
 
     const victimEmail = uniqueEmail("admin-target");
     const victim = await browser.newContext();
@@ -47,7 +48,7 @@ test.describe("sessions and admin @admin", () => {
     await expect(
       adminPage.getByRole("heading", { name: "Admin", exact: true }),
     ).toBeVisible();
-    await expect(adminPage.getByText(victimEmail)).toBeVisible();
+    await expect(adminPage.getByText(victimEmail).first()).toBeVisible();
 
     const victimRow = adminPage.getByRole("row", {
       name: new RegExp(victimEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
