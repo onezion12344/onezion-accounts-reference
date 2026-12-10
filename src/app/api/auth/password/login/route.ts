@@ -52,7 +52,7 @@ export async function POST(request: NextRequest) {
       body.data.password,
     );
 
-    if (!user || !passwordOk) {
+    if (!user || !user.passwordHash || !passwordOk) {
       await recordAudit({
         event: "login_failed",
         userId: user?.id ?? null,

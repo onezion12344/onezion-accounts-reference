@@ -50,18 +50,22 @@ test.describe("sessions and admin @admin", () => {
     ).toBeVisible();
     await expect(adminPage.getByText(victimEmail).first()).toBeVisible();
 
-    const victimRow = adminPage.getByRole("row", {
-      name: new RegExp(victimEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    });
+    const victimRow = adminPage
+      .getByTestId("admin-users")
+      .getByRole("row", {
+        name: new RegExp(victimEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+      });
     await victimRow.getByRole("button", { name: "Suspend" }).click();
     await expect(victimRow.getByText("Suspended")).toBeVisible();
 
     await victimPage.goto("/dashboard");
     await expect(victimPage).toHaveURL(/\/login/);
 
-    const suspendedRow = adminPage.getByRole("row", {
-      name: new RegExp(victimEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    });
+    const suspendedRow = adminPage
+      .getByTestId("admin-users")
+      .getByRole("row", {
+        name: new RegExp(victimEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+      });
     await suspendedRow.getByRole("button", { name: "Restore" }).click();
     await expect(suspendedRow.getByText("Active")).toBeVisible();
 
@@ -70,10 +74,13 @@ test.describe("sessions and admin @admin", () => {
 
     // The admin can revoke the victim's live session from the session table.
     await adminPage.goto("/admin");
-    const sessionRow = adminPage.getByRole("row", {
-      name: new RegExp(victimEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
-    });
+    const sessionRow = adminPage
+      .getByTestId("admin-sessions")
+      .getByRole("row", {
+        name: new RegExp(victimEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")),
+      });
     await sessionRow.getByRole("button", { name: "Revoke" }).click();
+    await expect(sessionRow).toHaveCount(0);
 
     await victimPage.goto("/dashboard");
     await expect(victimPage).toHaveURL(/\/login/);

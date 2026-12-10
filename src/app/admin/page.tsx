@@ -106,7 +106,7 @@ export default async function AdminPage() {
       </div>
       <section className="card flush">
         <div className="table-wrap">
-          <table className="table">
+          <table className="table" data-testid="admin-users">
             <thead>
               <tr>
                 <th>Email</th>
@@ -178,7 +178,7 @@ export default async function AdminPage() {
       </div>
       <section className="card flush">
         <div className="table-wrap">
-          <table className="table">
+          <table className="table" data-testid="admin-sessions">
             <thead>
               <tr>
                 <th>User</th>
@@ -214,7 +214,7 @@ export default async function AdminPage() {
       </div>
       <section className="card flush">
         <div className="table-wrap">
-          <table className="table">
+          <table className="table" data-testid="admin-audit">
             <thead>
               <tr>
                 <th>When</th>
