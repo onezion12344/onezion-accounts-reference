@@ -1,0 +1,145 @@
+// Prisma schema for the OneZion accounts reference.
+// Design notes:
+// - Only an email is required. Display name is optional; no phone, address or birthdate.
+// - Session tokens, OTP codes and recovery codes are stored hashed, never in plain text.
+// - Audit events keep a keyed subject hash after account deletion so the security log
+//   remains useful without retaining the deleted account.
+// - DevMail only holds mail produced by the console email transport.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id              String    @id @default(cuid())
+  email           String    @unique
+  emailVerifiedAt DateTime?
+  displayName     String?
+  passwordHash    String?
+  role            Role      @default(USER)
+  totpSecretEnc   String?
+  totpEnabledAt   DateTime?
+  disabledAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  sessions      Session[]
+  passkeys      Passkey[]
+  recoveryCodes RecoveryCode[]
+  auditEvents   AuditEvent[]
+  githubAccount GithubAccount?
+}
+
+model Session {
+  id          String    @id @default(cuid())
+  userId      String
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash   String    @unique
+  deviceLabel String
+  ipHash      String?
+  createdAt   DateTime  @default(now())
+  lastSeenAt  DateTime  @default(now())
+  expiresAt   DateTime
+  revokedAt   DateTime?
+
+  @@index([userId, revokedAt])
+  @@index([expiresAt])
+}
+
+model EmailOtp {
+  id                  String    @id @default(cuid())
+  email               String
+  codeHash            String
+  purpose             String    @default("login")
+  pendingPasswordHash String?
+  pendingDisplayName  String?
+  attempts            Int       @default(0)
+  consumedAt          DateTime?
+  expiresAt           DateTime
+  createdAt           DateTime  @default(now())
+
+  @@index([email, createdAt])
+  @@index([expiresAt])
+}
+
+model Passkey {
+  id           String    @id @default(cuid())
+  userId       String
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  credentialId String    @unique
+  publicKey    Bytes
+  counter      BigInt    @default(0)
+  transports   String[]  @default([])
+  label        String
+  createdAt    DateTime  @default(now())
+  lastUsedAt   DateTime?
+
+  @@index([userId])
+}
+
+model RecoveryCode {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  codeHash  String
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model GithubAccount {
+  id        String   @id @default(cuid())
+  userId    String   @unique
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  githubId  String   @unique
+  login     String
+  createdAt DateTime @default(now())
+}
+
+model AuditEvent {
+  id          String   @id @default(cuid())
+  userId      String?
+  user        User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  // Keyed hash of the user id; survives account deletion and is not reversible.
+  subjectHash String?
+  event       String
+  ipHash      String?
+  device      String?
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([userId, createdAt])
+  @@index([event, createdAt])
+  @@index([subjectHash, createdAt])
+}
+
+model RateLimitBucket {
+  key         String
+  windowStart DateTime
+  count       Int      @default(0)
+
+  @@id([key, windowStart])
+  @@index([windowStart])
+}
+
+model DevMail {
+  id        String   @id @default(cuid())
+  to        String
+  subject   String
+  body      String
+  createdAt DateTime @default(now())
+
+  @@index([to, createdAt])
+}
