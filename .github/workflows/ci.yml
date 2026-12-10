@@ -24,7 +24,7 @@ jobs:
       EMAIL_FROM: OneZion Accounts <accounts@example.com>
       ADMIN_EMAILS: ""
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -63,7 +63,7 @@ jobs:
       ADMIN_EMAILS: admin@example.com,admin2@example.com
       RATE_LIMIT_FACTOR: "25"
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -93,7 +93,7 @@ jobs:
     name: Docker image and compose config
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build production image
         run: docker build -t onezion-accounts-reference:ci .
       - name: Validate docker-compose
